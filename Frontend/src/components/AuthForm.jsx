@@ -7,6 +7,12 @@ import LanguageSwitcher from './LanguageSwitcher';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
+// Javni nalozi za isprobavanje sajta bez registracije (prikazani ispod forme za prijavu)
+const DEMO_NALOZI = [
+  { uloga: 'auth.demoUser', username: 'aleksacekic', password: 'aleksacekic' },
+  { uloga: 'auth.demoAdmin', username: 'admin', password: 'superadmin' },
+];
+
 function AuthForm() {
 
   const { login, logout } = useAuth();
@@ -209,6 +215,19 @@ function AuthForm() {
 
                 <button type="submit" value="submit" className="auth-submit">{t('auth.login')}</button>
               </form>
+
+              <div className="auth-demo">
+                <p className="auth-demo-title">{t('auth.demoTitle')}</p>
+                <ul>
+                  {DEMO_NALOZI.map((n) => (
+                    <li key={n.uloga}>
+                      <strong>{t(n.uloga)}</strong>
+                      <span>{t('auth.username')}: <code>{n.username}</code></span>
+                      <span>{t('auth.password')}: <code>{n.password}</code></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className={`auth-pane ${activeTab === 'tab-2' ? 'is-active' : ''}`}>

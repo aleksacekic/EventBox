@@ -66,6 +66,9 @@ const en = {
     registered: 'You have signed up successfully! You can log in now.',
     registerFailed: 'Sign-up failed. Please try again.',
     createdBy: 'Created by',
+    demoTitle: 'Want to try it out without signing up? Use one of these accounts:',
+    demoUser: 'Regular user',
+    demoAdmin: 'Admin',
   },
   validation: {
     username: 'From 3 to 30 characters: letters without diacritics, digits, dot, hyphen and underscore.',

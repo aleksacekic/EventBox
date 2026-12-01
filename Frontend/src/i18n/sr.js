@@ -65,6 +65,9 @@ const sr = {
     registered: 'Uspešno ste registrovani! Sada se prijavite.',
     registerFailed: 'Došlo je do greške prilikom registracije.',
     createdBy: 'Napravio',
+    demoTitle: 'Želite da isprobate sajt bez registracije? Koristite jedan od ovih naloga:',
+    demoUser: 'Običan korisnik',
+    demoAdmin: 'Administrator',
   },
   validation: {
     username: 'Od 3 do 30 karaktera: slova bez kvačica, cifre, tačka, crta i donja crta.',

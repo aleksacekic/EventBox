@@ -3810,6 +3810,42 @@ select {
 	box-shadow: none;
 }
 
+.auth-demo {
+	margin-top: 24px;
+	padding: 14px 16px;
+	color: #55524d;
+	font-size: 13px;
+	line-height: 1.5;
+	background-color: var(--eb-orange-tint);
+	border-radius: 10px;
+}
+.auth-demo-title {
+	margin: 0 0 10px 0;
+	color: inherit;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.auth-demo ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.auth-demo li {
+	display: flex;
+	flex-direction: column;
+}
+.auth-demo code {
+	padding: 0;
+	color: #333;
+	font-size: 13px;
+	font-weight: 600;
+	background: none;
+	user-select: all;
+}
+
 .auth-copyright {
 	display: flex;
 	flex-wrap: wrap;
