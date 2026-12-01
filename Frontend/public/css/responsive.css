@@ -9,12 +9,6 @@
 		background-color: #FFA500;
 	}
 	header nav ul li span {display: inline-block;margin-right: 10px;}
-	.widget-about h3 {font-size: 16px;}
-	.widget-about span {font-size: 13px;}
-	.job-details {width: 100%;}
-	.job-details h3 {line-height: 18px;}
-	.sd-title h3 {font-size: 15px;}
-	.hr-rate {margin-top: 10px;}
 	nav ul ul {left: 50%;top: 0;border: 1px solid #e4e4e4;padding-left: 20px;padding-right: 20px;}
 }
 
@@ -22,11 +16,8 @@
 @media (max-width: 991px) {
 	/* main {padding: 20px 0 60px 0;} */
 	.user-specs span {font-size: 13px;}
-	.job-details {width: auto;}
-	.hr-rate {margin-top: 15px;}
-	.right-sidebar {margin-top: 50px;}
 	.no-pd {padding: 0;}
-	.widget-jobs{display:none;}
+	.right-sidebar {display: none;}
 }
 
 
@@ -41,7 +32,6 @@
 	.logo {width: 100%;text-align: center;}
 	.logo img {float: none;}
 	.user-account {float: left;}
-	.job-details {width: 80%;}
 	.like-com li {margin-right: 5px;}
 	/* main {padding: 20px 0 40px 0} */
 	.like-com li {float: left;}/*margin-bottom: 15px;width: 100%;*/

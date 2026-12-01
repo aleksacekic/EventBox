@@ -9,15 +9,17 @@ import { Link } from 'react-router-dom';
 import { formatDate, datePickerLocale, datePickerFormat } from '../utils/date';
 import Avatar from './Avatar';
 import { useAuth } from '../auth';
-import { useNotifications, getNotificationText, formatDateTime } from '../notifications';
-import { useNavigate } from 'react-router-dom';
+import NotificationList from './NotificationList';
+import { useNotifications } from '../notifications';
+
+const BROJ_U_OKVIRU = 5; // notifikacije u desnoj koloni
 
 
 function Main({ onCreateEvent, noviDogadjaj }) {
 
   const { t } = useTranslation();
   const { userId } = useAuth();
-  const { notifications } = useNotifications();
+  const { notifications, notificationsStatus, lastSeenId } = useNotifications();
   const [korisnik, setKorisnik] = useState(null);
   const [NazivPicker, setNazivPicker] = useState("");
   const [NazivZaSlanje, setNazivZaSlanje] = useState("default");
@@ -84,11 +86,6 @@ function Main({ onCreateEvent, noviDogadjaj }) {
   // [SignalR] Konekcija za notifikacije premestena u src/notifications.jsx
   // (NotificationsProvider), montiran jednom u App.jsx - da radi na svakoj
   // strani, ne samo dok je korisnik na /pocetna. Vidi useNotifications() gore.
-
-const navigate = useNavigate();
-const openEvent = (id) => {
-  navigate(`/objava/${id}`);
-};
 
   return (
     <div>
@@ -220,45 +217,24 @@ const openEvent = (id) => {
                   </div>{/*main-ws-sec end*/}
                 </div>
                 <div className="col-lg-3 pd-right-none no-pd">
+                  {/* Uzi ekrani (ispod 992px) nemaju desnu kolonu: notifikacije su tamo samo na
+                      strani /notifikacije, koja je na svakom ekranu dostupna iz navigacije */}
                   <div className="right-sidebar">
-                    {/* KVADRAT ZA NESTO DODATNO U RIGHT-SIDEBARU */}
-                    {/* <div class="widget widget-about">
-        										<img src="/images/wd-logo.png" alt="">
-        										<h3>Track Time on EventBox</h3>
-        										<span>Pay only for the Hours worked</span>
-        										<div class="sign_link">
-        											<h3><a href="#" title="">Sign up</a></h3>
-        											<a href="#" title="">Learn More</a>
-        										</div> */}
-                    {/*widget-about end*/}
-                    <div className="widget widget-jobs">
-                      <div className="sd-title">
-                        <h3>{t('home.notifications')}</h3>
-                        <i className="la la-ellipsis-v" />
+                    <section className="notif-card notif-widget" aria-labelledby="notif-widget-naslov">
+                      <div className="notif-widget-header">
+                        <h2 id="notif-widget-naslov">{t('nav.notifications')}</h2>
+                        <Link to="/notifikacije">{t('notifications.seeAll')}</Link>
                       </div>
-                      
-                      <div className="jobs-list">
-                     
                       {notifications.length > 0 ? (
-                        notifications.map((notif) => (
-                          <div className="job-info" key={notif.id} onClick={() => openEvent(notif.eventId)}>
-                            <div className="job-details">
-                              <p>{getNotificationText(notif)}</p>
-                            </div>
-                            <div className="hr-rate">
-                              <span>{formatDateTime(notif.createdAt)}</span>
-                            </div>
-                          </div>
-                        ))
-                      ) : (
-                        <p style={{ textAlign: "center", color: "gray", marginTop: "10px" }}>
-                          {t('home.noNotifications')}
-                        </p>
+                        <NotificationList
+                          notifications={notifications.slice(0, BROJ_U_OKVIRU)}
+                          newAfterId={lastSeenId}
+                          compact
+                        />
+                      ) : notificationsStatus === 'ready' && (
+                        <p className="notif-widget-empty">{t('home.noNotifications')}</p>
                       )}
-
-  
-                      </div>{/*jobs-list end*/}
-                    </div>{/*widget-jobs end*/}
+                    </section>
                   </div>{/*right-sidebar end*/}
                 </div>
               </div>

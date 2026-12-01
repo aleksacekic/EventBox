@@ -11,7 +11,11 @@
 //  zna ko je korisnik iz tokena, a ne iz ID-a koji bi klijent mogao da izmisli.
 //
 //  Daje:
-//    notifications            - poslednjih 5 notifikacija (NotifikacijaDto sa servera)
+//    notifications            - poslednjih 50 notifikacija (NotificationDto sa servera)
+//    notificationsStatus      - 'loading' | 'ready' | 'error'
+//    unseenCount              - broj notifikacija koje korisnik jos nije video, za znacku u headeru
+//    lastSeenId               - ID poslednje vidjene notifikacije
+//    markNotificationsSeen()  - oznaci sve ucitane kao vidjene (strana /notifikacije)
 //    loadNotifications()      - ponovo ucitaj sa servera (npr. posle brisanja dogadjaja)
 //    unreadCount              - broj neprocitanih poruka, za znacku u headeru
 //    setUnreadCount(n)        - npr. posle oznacavanja razgovora kao procitanog (server vraca novi broj)
@@ -24,19 +28,61 @@ import { useAuth } from './auth'
 import i18n from './i18n'
 
 const NotificationsContext = createContext(null)
-const MAX_NOTIFIKACIJA = 5
+const MAX_NOTIFIKACIJA = 50
+
+// Poslednja vidjena notifikacija se pamti u browseru (po korisniku), ne na serveru.
+// ID-jevi rastu, pa je sve sa vecim ID-jem novo.
+const seenKey = (userId) => `eventbox-notifications-seen-${userId}`
+
+function readLastSeenId(userId) {
+  if (!userId) return 0
+  try {
+    return Number(localStorage.getItem(seenKey(userId))) || 0
+  } catch {
+    return 0 // localStorage nije dostupan
+  }
+}
 
 export function NotificationsProvider({ children }) {
   const { userId, token } = useAuth()
   const [notifications, setNotifications] = useState([])
+  const [notificationsStatus, setNotificationsStatus] = useState('loading')
+  const [seen, setSeen] = useState(() => ({ userId, id: readLastSeenId(userId) }))
   const [unreadCount, setUnreadCount] = useState(0)
   const pretplatniciRef = useRef(new Set())
+
+  // Drugi korisnik u istom browseru ima svoju poslednju vidjenu notifikaciju
+  if (seen.userId !== userId) setSeen({ userId, id: readLastSeenId(userId) })
+  const lastSeenId = seen.userId === userId ? seen.id : 0
+  const newestId = notifications.reduce((max, n) => Math.max(max, n.id), 0)
+  const unseenCount = notifications.filter((n) => n.id > lastSeenId).length
+
+  const markNotificationsSeen = useCallback(() => {
+    if (!userId || newestId <= lastSeenId) return
+    setSeen({ userId, id: newestId })
+    try {
+      localStorage.setItem(seenKey(userId), String(newestId))
+    } catch {
+      // bez localStorage-a vazi samo do osvezavanja stranice
+    }
+  }, [userId, newestId, lastSeenId])
+
+  // Pregledano u drugom tabu -> znacka nestaje i ovde
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (userId && e.key === seenKey(userId)) setSeen({ userId, id: readLastSeenId(userId) })
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [userId])
 
   const loadNotifications = useCallback(async () => {
     if (!userId) return
     try {
-      setNotifications(await api.get('/api/notifications?limit=5'))
+      setNotifications(await api.get(`/api/notifications?limit=${MAX_NOTIFIKACIJA}`))
+      setNotificationsStatus('ready')
     } catch (error) {
+      setNotificationsStatus('error')
       console.error('Greska pri ucitavanju notifikacija:', error)
     }
   }, [userId])
@@ -58,6 +104,7 @@ export function NotificationsProvider({ children }) {
   useEffect(() => {
     if (!userId || !token) {
       setNotifications([])
+      setNotificationsStatus('loading')
       setUnreadCount(0)
       return
     }
@@ -81,7 +128,7 @@ export function NotificationsProvider({ children }) {
     })
 
     // Autor je obrisao komentar ili povukao reakciju - notifikacija nestaje, a lista se
-    // ponovo ucita da bi se popunila do 5
+    // ponovo ucita da bi se popunila
     conn.on('NotificationDeleted', (id) => {
       setNotifications((prev) => prev.filter((x) => x.id !== id))
       loadNotifications()
@@ -115,7 +162,11 @@ export function NotificationsProvider({ children }) {
     <NotificationsContext.Provider
       value={{
         notifications,
+        notificationsStatus,
         loadNotifications,
+        unseenCount,
+        lastSeenId,
+        markNotificationsSeen,
         unreadCount,
         setUnreadCount,
         subscribeToMessages,

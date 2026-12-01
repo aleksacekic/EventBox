@@ -6,6 +6,7 @@ import AdminPage from "./Pages/AdminPage";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import EventPage from "./Pages/EventPage";
 import ChatPage from "./Pages/ChatPage";
+import NotificationsPage from "./Pages/NotificationsPage";
 import { AuthProvider, RequireAuth } from "./auth";
 import { NotificationsProvider } from "./notifications";
 import { GoogleMapsProvider } from "./maps";
@@ -32,6 +33,7 @@ function App() {
             <Route path="/admin" element={<RequireAuth admin><AdminPage /></RequireAuth>} />
             <Route path="/objava/:id" element={<RequireAuth><EventPage /></RequireAuth>} />
             <Route path="/chat" element={<RequireAuth><ChatPage /></RequireAuth>} />
+            <Route path="/notifikacije" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
             {INFO_STRANICE.map((s) => (
               <Route key={s.slug} path={s.putanja} element={<RequireAuth svi><InfoPage slug={s.slug} /></RequireAuth>} />
             ))}

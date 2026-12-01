@@ -28,6 +28,7 @@ const en = {
     home: 'Home',
     profile: 'Profile',
     messages: 'Messages',
+    notifications: 'Notifications',
     admin: 'Administration',
   },
   header: {
@@ -95,7 +96,6 @@ const en = {
     showingByTitle: 'Events matching "{{title}}"',
     showingByDate: 'Events on {{date}}',
     showAll: 'Show all',
-    notifications: 'Notifications',
     noNotifications: 'No notifications yet.',
   },
   events: {
@@ -240,6 +240,9 @@ const en = {
   },
   notifications: {
     someone: 'Someone',
+    seeAll: 'See all',
+    new: 'New',
+    justNow: 'Just now',
     reactions: {
       Zainteresovan: '{{who}} is interested in your event "{{title}}".',
       Mozda: '{{who}} might come to your event "{{title}}".',

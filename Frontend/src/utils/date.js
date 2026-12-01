@@ -7,7 +7,7 @@
 //    "Z" kad dolaze iz baze - uvek se tretiraju kao UTC i prikazuju u lokalnom vremenu
 //
 // Format zavisi od izabranog jezika: srpski "08.10.2026.", engleski "8 Oct 2026".
-import { format, isValid, parseISO } from 'date-fns'
+import { format, formatDistanceToNowStrict, isValid, parseISO } from 'date-fns'
 import enGB from 'date-fns/locale/en-GB'
 import srLatn from 'date-fns/locale/sr-Latn'
 import { registerLocale } from 'react-datepicker'
@@ -48,6 +48,16 @@ export const formatDate = (vrednost) => formatOrEmpty(parseDate(vrednost), curre
 export const formatDateTime = (vrednost) => formatOrEmpty(parseUtcDate(vrednost), current().dateTime)
 // 21:55 (vreme iz UTC prikazano lokalno)
 export const formatTime = (vrednost) => formatOrEmpty(parseUtcDate(vrednost), 'HH:mm')
+
+// "pre 5 minuta" / "5 minutes ago"; starije od nedelju dana kao pun datum (vreme iz UTC)
+export function formatRelativeTime(vrednost) {
+  const d = parseUtcDate(vrednost)
+  if (!d) return ''
+  const proteklo = Date.now() - d.getTime()
+  if (proteklo < 60 * 1000) return i18n.t('notifications.justNow')
+  if (proteklo > 7 * 24 * 60 * 60 * 1000) return formatDateTime(d)
+  return formatDistanceToNowStrict(d, { addSuffix: true, locale: current().locale })
+}
 
 // Za <DatePicker locale={...} dateFormat={...}>
 export const datePickerLocale = () => current().pickerLocale

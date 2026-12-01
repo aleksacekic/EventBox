@@ -9,6 +9,7 @@ const BRZI_LINKOVI = [
   { to: '/pocetna', labelKey: 'nav.home' },
   { to: '/profil', labelKey: 'nav.profile' },
   { to: '/chat', labelKey: 'nav.messages' },
+  { to: '/notifikacije', labelKey: 'nav.notifications' },
 ]
 
 function Footer() {

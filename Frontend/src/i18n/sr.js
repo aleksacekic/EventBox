@@ -27,6 +27,7 @@ const sr = {
     home: 'Početna',
     profile: 'Profil',
     messages: 'Poruke',
+    notifications: 'Notifikacije',
     admin: 'Administracija',
   },
   header: {
@@ -94,7 +95,6 @@ const sr = {
     showingByTitle: 'Prikazani događaji po nazivu: "{{title}}"',
     showingByDate: 'Prikazani događaji za datum: {{date}}',
     showAll: 'Prikaži sve',
-    notifications: 'Notifikacije',
     noNotifications: 'Trenutno nema notifikacija.',
   },
   events: {
@@ -239,6 +239,9 @@ const sr = {
   },
   notifications: {
     someone: 'Neko',
+    seeAll: 'Prikaži sve',
+    new: 'Novo',
+    justNow: 'Upravo sada',
     reactions: {
       Zainteresovan: '{{who}} je zainteresovan za vaš događaj "{{title}}".',
       Mozda: '{{who}} možda dolazi na vaš događaj "{{title}}".',

@@ -12,6 +12,7 @@ const NAV_STAVKE = [
   { to: "/pocetna", labelKey: "nav.home", ikona: "la-home" },
   { to: "/profil", labelKey: "nav.profile", ikona: "la-user" },
   { to: "/chat", labelKey: "nav.messages", ikona: "la-envelope" },
+  { to: "/notifikacije", labelKey: "nav.notifications", ikona: "la-bell" },
 ];
 
 // Isti header za korisnika i administratora. Administrator ima drugu boju (app-header--admin),
@@ -27,7 +28,8 @@ function Header() {
   const [korisnik, setKorisnik] = useState(null);
   const [meniOtvoren, setMeniOtvoren] = useState(false);
   // Broj nepročitanih stiže uživo (src/notifications.jsx) - nema više provere na svake 3 sekunde
-  const { unreadCount } = useNotifications();
+  const { unreadCount, unseenCount } = useNotifications();
+  const znacke = { "/chat": unreadCount, "/notifikacije": unseenCount };
 
   const [searchResults, setSearchResults] = useState([]);
   const [searchValue, setSearchValue] = useState("");
@@ -176,13 +178,14 @@ function Header() {
                   key={stavka.to}
                   to={stavka.to}
                   title={t(stavka.labelKey)}
+                  aria-label={t(stavka.labelKey) + (znacke[stavka.to] > 0 ? ` (${znacke[stavka.to]})` : "")}
                   className={({ isActive }) => `app-header-link ${isActive ? "is-active" : ""}`}
                 >
                   <span className="app-header-link-icon">
                     <i className={`la ${stavka.ikona}`} />
-                    {stavka.to === "/chat" && unreadCount > 0 && (
+                    {znacke[stavka.to] > 0 && (
                       <span className="app-header-badge">
-                        {unreadCount > 99 ? "99+" : unreadCount}
+                        {znacke[stavka.to] > 99 ? "99+" : znacke[stavka.to]}
                       </span>
                     )}
                   </span>
